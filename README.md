@@ -15,7 +15,7 @@ I build products end to end: database, payments, web, mobile app, release, and t
 | **[Open-POS](https://github.com/shubham909090/Open-POS)** | Restaurant point of sale that keeps taking orders, printing kitchen tickets and billing when the internet is down. | Electron, Fastify, SQLite, React Native |
 | **[Typo Hotkey](https://github.com/shubham909090/typo-hotkey)** | One Mac shortcut that fixes spelling in the field you're typing in, and changes nothing else. Open source. | TypeScript, macOS spell checker |
 | **[Kumpanio](https://www.kumpanio.com)** | Companion-booking marketplace with 8,200+ users: mobile app, three dashboards, KYC, payments, payouts and live calls. | React Native, Next.js, Express, PostgreSQL |
-| **EntryOpen** | Moved a US leasing company off Excel: e-signed agreements, recurring billing, 16 scheduled jobs and 40+ tools for AI assistants. | Next.js, Convex, Stripe, MCP |
+| **EntryOpen** | Moved a US company's leasing off Excel and paper: e-signed agreements, recurring billing, 16 scheduled jobs and 40+ tools for AI assistants. | Next.js, Convex, Stripe, MCP |
 
 ## Skills
 
@@ -42,10 +42,10 @@ The top row picks a kind of work. The tools I use for it light up.
 
 ## How I work
 
-- **Ownership.** I stay with a feature from the first conversation to the bug report six months later.
-- **Talking to people.** I sit with the staff who do the job by hand, learn how it really works, then automate it.
+- **Ownership.** I take a feature from the first conversation through design, release and support.
+- **Talking to people.** I learn how the work is done by hand today, spreadsheets included, before I automate it.
 - **Speed.** Kumpanio's first version went live in six weeks, solo.
-- **Care with money.** Refunds, payouts and retries get tests before they get users.
+- **Care with money.** Refunds are capped at what was paid, and retries are tested so a customer is charged once.
 - **AI-first, checked by tests.** Claude Code and Codex write with me every day. I still decide and verify.
 - **Clear writing.** Decisions and architecture go into docs, so the next person isn't guessing.
 - **Languages.** English, Hindi, Marathi.
