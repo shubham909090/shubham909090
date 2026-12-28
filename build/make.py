@@ -2,7 +2,7 @@
 """Draws the animated SVGs in ../assets. Needs: pip install fonttools
 
 Everything runs on one 16 second loop split into four modes (web, mobile, AI agents,
-automation), so the hero, the route and the skills panel stay in step.
+automation), so the dial, the skills and the route stay in step.
 Edit the content blocks below, then run: python3 make.py
 """
 import math, re
@@ -16,56 +16,57 @@ OUT = HERE.parent / "assets"
 # ------------------------------------------------------------------ content
 NAME = "Shubham Temak"
 ROLE = "Full-stack engineer in Pune, India"
-MODES = [  # label, headline, tools, course, fixes near that course (degrees off, distance, name)
-    ("WEB", "Web platforms with payments, roles and live data", "Next.js  React  tRPC  PostgreSQL", 40,
-     [(-20, .44, "STRIPE"), (21, .52, "TRPC"), (-20, .82, "CONVEX")]),
-    ("MOBILE", "React Native apps with calls, camera and push", "React Native  Expo  LiveKit", 130,
-     [(-20, .46, "EXPO"), (21, .50, "PUSH"), (-22, .80, "LIVEKIT")]),
-    ("AI AGENTS", "Tools that let AI agents do real work, safely", "MCP  OpenAI  Gemini  tool calling", 220,
-     [(-20, .44, "TOOLS"), (21, .52, "OAUTH"), (-20, .82, "GEMINI")]),
-    ("AUTOMATION", "Spreadsheet work turned into software that runs itself", "Cron  webhooks  queues  n8n", 310,
-     [(-20, .46, "CRON"), (21, .50, "QUEUE"), (-22, .80, "SHEETS")]),
+MODES = [  # label, glyph, headline, four tools with logos
+    ("WEB", "globe", "Web platforms with payments, roles and live data",
+     [("Next.js", "nextdotjs"), ("React", "react"), ("PostgreSQL", "postgresql"), ("Stripe", "stripe")]),
+    ("MOBILE", "smartphone", "React Native apps with calls, camera and push",
+     [("React Native", "react"), ("Expo", "expo"), ("LiveKit", "livekit"), ("Socket.IO", "socketdotio")]),
+    ("AI AGENTS", "bot", "Tools that let AI agents do real work, safely",
+     [("MCP", "modelcontextprotocol"), ("OpenAI", "openai"), ("Gemini", "googlegemini"), ("Claude Code", "claude")]),
+    ("AUTOMATION", "workflow", "Spreadsheet work turned into software that runs itself",
+     [("n8n", "n8n"), ("Convex", "convex"), ("Google Calendar", "googlecalendar"), ("Resend", "resend")]),
 ]
 ROUTE = [
-    ("2018", "AVIONICS", "Aircraft maintenance engineering, Pune"),
-    ("2022", "FREELANCE", "Web apps and automations for clients"),
-    ("2024", "FOTOVILLA", "Order automation for an e-commerce store"),
-    ("FEB 2025", "KUMPANIO", "Companion-booking app with 8,200+ users"),
-    ("DEC 2025", "ENTRY USA", "Lease platform, billing and AI agent tools"),
+    ("2018", "Avionics", "Aircraft maintenance engineering, Pune"),
+    ("2022", "Freelance", "Web apps and automations for clients"),
+    ("2024", "Fotovilla", "Order automation for an e-commerce store"),
+    ("Feb 2025", "Kumpanio", "Companion-booking app with 8,200+ users"),
+    ("Dec 2025", "Entry USA", "Lease platform, billing and AI agent tools"),
 ]
-W_, M_, A_, O_ = 0, 1, 2, 3  # which modes light the chip
+W_, M_, A_, O_ = 0, 1, 2, 3  # the modes in which a skill lights up. "~" = line icon, not a logo
 SKILLS = [
-    ("LANGUAGES", [("TypeScript", "typescript", (W_, M_, A_, O_)), ("JavaScript", "javascript", (W_, M_, O_)),
-                   ("SQL", None, (W_, O_)), ("Python", "python", (A_, O_))]),
-    ("FRONTEND", [("Next.js", "nextdotjs", (W_,)), ("React", "react", (W_, M_)), ("Tailwind CSS", "tailwindcss", (W_, M_)),
+    ("Languages", [("TypeScript", "typescript", (W_, M_, A_, O_)), ("JavaScript", "javascript", (W_, M_, O_)),
+                   ("SQL", "~database", (W_, O_)), ("Python", "python", (A_, O_))]),
+    ("Frontend", [("Next.js", "nextdotjs", (W_,)), ("React", "react", (W_, M_)), ("Tailwind CSS", "tailwindcss", (W_, M_)),
                   ("shadcn/ui", "shadcnui", (W_,)), ("TanStack Query", "reactquery", (W_, M_)), ("Electron", "electron", (W_,))]),
-    ("MOBILE", [("React Native", "react", (M_,)), ("Expo", "expo", (M_,)), ("LiveKit", "livekit", (M_,)),
-                ("Push notifications", None, (M_,))]),
-    ("BACKEND", [("Node.js", "nodedotjs", (W_, M_, A_, O_)), ("Express", "express", (W_, M_)), ("tRPC", "trpc", (W_, M_)),
+    ("Mobile", [("React Native", "react", (M_,)), ("Expo", "expo", (M_,)), ("LiveKit", "livekit", (M_,)),
+                ("Push notifications", "~bell", (M_,))]),
+    ("Backend", [("Node.js", "nodedotjs", (W_, M_, A_, O_)), ("Express", "express", (W_, M_)), ("tRPC", "trpc", (W_, M_)),
                  ("Fastify", "fastify", (W_, O_)), ("Socket.IO", "socketdotio", (W_, M_)), ("PostgreSQL", "postgresql", (W_, M_)),
                  ("Prisma", "prisma", (W_, M_)), ("Drizzle", "drizzle", (W_,)), ("SQLite", "sqlite", (W_, O_)),
                  ("Convex", "convex", (W_, A_, O_))]),
     ("AI", [("MCP", "modelcontextprotocol", (A_,)), ("OpenAI API", "openai", (A_, O_)), ("Gemini", "googlegemini", (A_,)),
-            ("Vercel AI SDK", "vercel", (A_,)), ("Tool calling", None, (A_,)), ("Structured outputs", None, (A_, O_)),
-            ("Claude Code", "claude", (A_,)), ("Codex", "openai", (A_,))]),
-    ("AUTOMATION", [("n8n", "n8n", (O_, A_)), ("Webhooks", None, (O_,)), ("Cron and queues", None, (O_,)),
-                    ("Google Calendar", "googlecalendar", (O_,)), ("Recall.ai", None, (O_, A_)), ("Voiceflow", None, (O_, A_)),
+            ("Vercel AI SDK", "vercel", (A_,)), ("Tool calling", "~wrench", (A_,)), ("Claude Code", "claude", (A_,)),
+            ("Codex", "openai", (A_,)), ("Structured outputs", "~braces", (A_, O_))]),
+    ("Automation", [("n8n", "n8n", (O_, A_)), ("Webhooks", "~webhook", (O_,)), ("Cron and queues", "~clock", (O_,)),
+                    ("Google Calendar", "googlecalendar", (O_,)), ("Recall.ai", "~video", (O_, A_)), ("Voiceflow", "~mic", (O_, A_)),
                     ("WordPress", "wordpress", (O_,))]),
-    ("PAYMENTS, AUTH", [("Stripe", "stripe", (W_, O_)), ("Cashfree", None, (W_, M_)), ("Better Auth", "betterauth", (W_, A_)),
-                        ("WorkOS", None, (W_,)), ("OAuth", None, (W_, A_)), ("AWS S3", "amazons3", (W_, M_)),
-                        ("Resend", "resend", (W_, O_)), ("SendGrid", None, (O_,))]),
-    ("SHIP AND WATCH", [("Vitest", "vitest", (W_, A_, O_)), ("Playwright", "playwright", (W_,)), ("Docker", "docker", (W_, O_)),
+    ("Payments, auth", [("Stripe", "stripe", (W_, O_)), ("Cashfree", "~credit-card", (W_, M_)), ("Better Auth", "betterauth", (W_, A_)),
+                           ("WorkOS", "~shield-check", (W_,)), ("OAuth", "~key-round", (W_, A_)), ("AWS S3", "amazons3", (W_, M_)),
+                           ("Resend", "resend", (W_, O_)), ("SendGrid", "~mail", (O_,))]),
+    ("Ship and watch", [("Vitest", "vitest", (W_, A_, O_)), ("Playwright", "playwright", (W_,)), ("Docker", "docker", (W_, O_)),
                         ("GitHub Actions", "githubactions", (W_, M_, O_)), ("Vercel", "vercel", (W_,)),
                         ("Turborepo", "turborepo", (W_, M_)), ("Sentry", "sentry", (W_, M_)), ("PostHog", "posthog", (W_, M_))]),
 ]
 
-# ------------------------------------------------------------------ look
-BG, LINE, TEXT, DIM = "#0A0E12", "#27323B", "#EAF0F4", "#93A1AC"
-MAGENTA, CYAN, GREEN = "#F26BE8", "#5AD7EA", "#54E08C"
-LOOP, STEP, FADE = 16, 25.0, 2.2  # seconds, % of loop per mode, % spent fading
-
-FONTS = {k: TTFont(HERE / "fonts" / f"{n}.ttf") for k, n in
-         {"r": "B612-Regular", "b": "B612-Bold", "m": "B612Mono-Regular", "mb": "B612Mono-Bold"}.items()}
+# ------------------------------------------------------------------ look: near-black, white, one instrument-light amber
+BG, TEXT, SOFT, DIM = "#0B0F14", "#F3F5F7", "#A9B4BE", "#84919D"
+HAIR, AMBER = "#1E272F", "#FFB454"
+LOOP, STEP = 16, 25.0  # seconds, % of the loop per mode. Every change happens in the last 6% of a mode.
+EASE = "cubic-bezier(.65,0,.25,1)"
+PLANE = ("M0 -11.5C1 -11.5 1.6 -10 1.6 -8.6V-3L11 3.2V5.6L1.6 2.9V7.4L4.4 9.6V11.2L0 10L-4.4 11.2V9.6L-1.6 7.4V2.9"
+         "L-11 5.6V3.2L-1.6 -3V-8.6C-1.6 -10 -1 -11.5 0 -11.5Z")
+FONTS = {k: TTFont(HERE / "fonts" / f"{n}.ttf") for k, n in {"r": "B612-Regular", "b": "B612-Bold"}.items()}
 
 
 class Svg:
@@ -73,16 +74,16 @@ class Svg:
 
     def __init__(self, w, h, title, desc):
         self.w, self.h, self.title, self.desc = w, h, title, desc
-        self.glyphs, self.icons, self.body, self.css = {}, {}, [], []
+        self.glyphs, self.icons, self.body, self.css, self.defs = {}, {}, [], [], []
 
-    def width(self, s, size, f="r"):
+    def width(self, s, size, f="r", track=0):
         font = FONTS[f]; cmap = font.getBestCmap()
-        return sum(font["hmtx"][cmap[ord(c)]][0] for c in s) * size / font["head"].unitsPerEm
+        return sum(font["hmtx"][cmap[ord(c)]][0] for c in s) * size / font["head"].unitsPerEm + track * (len(s) - 1)
 
-    def text(self, x, y, s, size, f="r", fill=None, anchor="start", attrs=""):
+    def text(self, x, y, s, size, f="r", fill=None, anchor="start", track=0):
         font = FONTS[f]; cmap = font.getBestCmap(); gs = font.getGlyphSet(); k = size / font["head"].unitsPerEm
         if anchor != "start":
-            x -= self.width(s, size, f) / (2 if anchor == "middle" else 1)
+            x -= self.width(s, size, f, track) / (2 if anchor == "middle" else 1)
         adv, uses = 0, []
         for c in s:
             g = cmap[ord(c)]
@@ -90,68 +91,85 @@ class Svg:
                 if (f, g) not in self.glyphs:
                     pen = SVGPathPen(gs, ntos=lambda v: str(round(v))); gs[g].draw(pen)
                     self.glyphs[(f, g)] = (f"{f}{len(self.glyphs)}", pen.getCommands())
-                uses.append(f'<use href="#{self.glyphs[(f, g)][0]}"' + (f' x="{adv}"' if adv else "") + "/>")
-            adv += font["hmtx"][g][0]
+                uses.append(f'<use href="#{self.glyphs[(f, g)][0]}"' + (f' x="{adv:.0f}"' if adv else "") + "/>")
+            adv += font["hmtx"][g][0] + track / k
         col = f' fill="{fill}"' if fill else ""
-        t = f'<g transform="translate({x:.1f} {y:.1f}) scale({k:.5f} {-k:.5f})"{col}>{"".join(uses)}</g>'
-        return f"<g {attrs}>{t}</g>" if attrs else t
+        return f'<g transform="translate({x:.1f} {y:.1f}) scale({k:.5f} {-k:.5f})"{col}>{"".join(uses)}</g>'
 
-    def icon(self, x, y, name, size):
-        if name is None:  # no logo: the four-pointed waypoint mark
-            c = size / 2
-            return f'<path transform="translate({x + c:.1f} {y + c:.1f})" d="{star(size * .42)}"/>'
+    def icon(self, cx, cy, name, size):
+        """Centred on cx, cy. Takes its colour from the group's `color`."""
+        line = name.startswith("~"); key = name.lstrip("~")
         if name not in self.icons:
-            self.icons[name] = re.search(r'<path d="([^"]+)"', (HERE / "icons" / f"{name}.svg").read_text()).group(1)
-        return f'<use href="#i-{name}" transform="translate({x:.1f} {y:.1f}) scale({size / 24:.4f})"/>'
+            src = (HERE / "icons" / ("line" if line else "") / f"{key}.svg").read_text()
+            if line:
+                inner = re.sub(r"\s+", " ", re.search(r"<svg[^>]*>(.*)</svg>", src, re.S).group(1)).strip()
+                self.icons[name] = f'<g id="l-{key}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{inner}</g>'
+            else:
+                self.icons[name] = f'<path id="i-{key}" fill="currentColor" d="{re.search(r"<path d=.([^>]+?).[ /]*>", src).group(1)}"/>'
+        return f'<use href="#{"l" if line else "i"}-{key}" transform="translate({cx - size / 2:.1f} {cy - size / 2:.1f}) scale({size / 24:.4f})"/>'
 
     def add(self, *s): self.body += s
 
     def save(self, name):
-        defs = "".join(f'<path id="{i}" d="{d}"/>' for i, d in self.glyphs.values())
-        defs += "".join(f'<path id="i-{n}" d="{d}"/>' for n, d in self.icons.items())
+        defs = "".join(f'<path id="{i}" d="{d}"/>' for i, d in self.glyphs.values()) + "".join(self.icons.values()) + "".join(self.defs)
         css = "".join(dict.fromkeys(self.css)) + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
         out = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}" role="img">'
-               f"<title>{self.title}</title><desc>{self.desc}</desc><style>{css}</style><defs>{defs}</defs>"
-               f'<rect x=".5" y=".5" width="{self.w - 1}" height="{self.h - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>'
-               + "".join(self.body) + "</svg>")
+               f"<title>{self.title}</title><desc>{self.desc}</desc><style>{css}</style><defs>{defs}"
+               f'<clipPath id="card"><rect width="{self.w}" height="{self.h}" rx="14"/></clipPath></defs>'
+               f'<g clip-path="url(#card)"><rect width="{self.w}" height="{self.h}" fill="{BG}"/>' + "".join(self.body) + "</g>"
+               f'<rect x=".5" y=".5" width="{self.w - 1}" height="{self.h - 1}" rx="13.5" fill="none" stroke="#fff" stroke-opacity=".09"/></svg>')
         (OUT / name).write_text(out)
         print(f"{name}: {self.w}x{self.h}, {len(out) // 1024} KB")
 
 
-def star(r):
-    q = r * .28
-    return f"M0 {-r:.1f}L{q:.1f} {-q:.1f}L{r:.1f} 0L{q:.1f} {q:.1f}L0 {r:.1f}L{-q:.1f} {q:.1f}L{-r:.1f} 0L{-q:.1f} {-q:.1f}Z"
+# ------------------------------------------------------------------ motion
+def frames(stops):
+    return "".join(f"{p:.2f}".rstrip("0").rstrip(".") + f"%{{{v}}}" for p, v in sorted(stops, key=lambda t: t[0]))
 
 
-def on_off(modes, on, off):
-    """Keyframe stops for something that is `on` during `modes` and `off` otherwise."""
+def lit(s, cls, modes, on, off, prop="color"):
+    """Colour that is `on` during `modes`."""
     st = [(0, on if 0 in modes else off)]
     for m in range(4):
-        a, b = m in modes, (m + 1) % 4 in modes
-        end = (m + 1) * STEP
-        if a != b:
-            st += [(end - FADE, on if a else off), (end, on if b else off)]
+        a, b, e = m in modes, (m + 1) % 4 in modes, (m + 1) * STEP
+        if a != b: st += [(e - 5, on if a else off), (e - 1, on if b else off)]
     st.append((100, on if 0 in modes else off))
-    return "".join(f"{p:g}%{{{v}}}" for p, v in dict(st).items())
+    s.css.append(f"@keyframes {cls}{{{frames([(p, f'{prop}:{v}') for p, v in st])}}}"
+                 f".{cls}{{{prop}:{on if 0 in modes else off};animation:{cls} {LOOP}s linear infinite}}")
 
 
-def phase_css(s):
+def swap(s, cls, m, order=0, rise=7):
+    """Content of mode m: the old one leaves first, then this rises in. `order` staggers neighbours."""
+    shown = "opacity:1;transform:none"
+    below, above = f"opacity:0;transform:translateY({rise}px)", f"opacity:0;transform:translateY({-rise * .7:.1f}px)"
+    e = (m + 1) * STEP; a = (m * STEP) or 100
+    st = [(e - 6, shown + ";animation-timing-function:ease-in"), (e - 4.2, above), (e - 4.19, below),
+          (a - 3.6 + order * .4, below + ";animation-timing-function:cubic-bezier(.2,.8,.3,1)"), (a - 1.2 + order * .4, shown)]
+    st += [(0, shown), (100, shown)] if m == 0 else [(0, below), (100, below)]
+    if m == 3: st = [x for x in st if x[0] != 100] + [(100, below)]
+    s.css.append(f"@keyframes {cls}{{{frames(st)}}}.{cls}{{opacity:{int(m == 0)};animation:{cls} {LOOP}s linear infinite}}")
+
+
+def step_move(s, cls, fn, origin=""):
+    """Moves one quarter further at the end of every mode."""
+    st = [(0, f"transform:{fn(0)}")]
     for m in range(4):
-        s.css.append(f"@keyframes p{m}{{{on_off({m}, 'opacity:1', 'opacity:0')}}}"
-                     f".p{m}{{opacity:{int(m == 0)};animation:p{m} {LOOP}s linear infinite}}")
+        e = (m + 1) * STEP
+        st += [(e - 6, f"transform:{fn(m)};animation-timing-function:{EASE}"), (e, f"transform:{fn(m + 1)}")]
+    s.css.append(f"@keyframes {cls}{{{frames(st)}}}.{cls}{{{origin}transform:{fn(0)};animation:{cls} {LOOP}s linear infinite}}")
 
 
-def mode_strip(s, x0, y0, w, h, size):
-    """The row at the top: which mode is live right now."""
-    phase_css(s); cw = w / 4
-    s.add(f'<path d="M{x0} {y0 + h}H{x0 + w}" stroke="{LINE}"/>')
-    for m, (label, *_) in enumerate(MODES):
-        x, cx, base = x0 + m * cw, x0 + (m + .5) * cw, y0 + h / 2 + size * .36
-        if m: s.add(f'<path d="M{x:.1f} {y0 + 10}V{y0 + h - 10}" stroke="{LINE}"/>')
-        s.add(s.text(cx, base, label, size, "m", DIM, "middle"))
-        bw = s.width(label, size, "m") + size * 1.3
-        s.add(f'<g class="p{m}"><rect x="{cx - bw / 2:.1f}" y="{y0 + h / 2 - size:.1f}" width="{bw:.1f}" height="{size * 2:.1f}" fill="{BG}" stroke="{GREEN}" stroke-width="1.5"/>'
-              + s.text(cx, base, label, size, "m", GREEN, "middle") + "</g>")
+def tabs(s, h, size, icon):
+    cw = s.w / 4
+    step_move(s, "slide", lambda i: f"translateX({i * cw:g}px)")
+    bar = lambda x: (f'<rect x="{x}" width="{cw}" height="{h}" fill="url(#tab)"/><rect x="{x}" y="{h - 2}" width="{cw}" height="2" fill="{AMBER}"/>')
+    s.defs.append(f'<linearGradient id="tab" x2="0" y2="1"><stop stop-color="{AMBER}" stop-opacity="0"/><stop offset="1" stop-color="{AMBER}" stop-opacity=".13"/></linearGradient>')
+    s.add(f'<rect y="{h - 1}" width="{s.w}" height="1" fill="{HAIR}"/><g class="slide">{bar(0)}{bar(-s.w)}</g>')
+    for m, (label, glyph, *_) in enumerate(MODES):
+        lit(s, f"tt{m}", {m}, TEXT, DIM); lit(s, f"ti{m}", {m}, AMBER, DIM)
+        tw = s.width(label, size, "r", .6); full = tw + (icon + 8 if icon else 0); x = (m + .5) * cw - full / 2
+        if icon: s.add(f'<g class="ti{m}">' + s.icon(x + icon / 2, h / 2 - .5, "~" + glyph, icon) + "</g>")
+        s.add(f'<g class="tt{m}">' + s.text(x + full - tw, h / 2 + size * .36, label, size, "r", "currentColor", track=.6) + "</g>")
 
 
 def wrap(s, text, size, maxw, f="r"):
@@ -160,156 +178,145 @@ def wrap(s, text, size, maxw, f="r"):
         t = f"{cur} {w}".strip()
         if cur and s.width(t, size, f) > maxw: lines.append(cur); cur = w
         else: cur = t
-    return lines + [cur]
+    lines.append(cur)
+    if len(lines) == 2:  # even out the two lines instead of leaving a short tail
+        ws = text.split(); fits = lambda i: max(s.width(" ".join(p), size, f) for p in (ws[:i], ws[i:]))
+        i = min(range(1, len(ws)), key=fits); lines = [" ".join(ws[:i]), " ".join(ws[i:])]
+    return lines
 
 
 # ------------------------------------------------------------------ hero
+def dial(s, cx, cy):
+    """A plane flies the outer ring and stops at each mode; the centre shows that mode's tools."""
+    R, T, N, C = 138, 124, 90, 58  # flight ring, ticks, mode buttons, centre
+    pt = lambda r, d: (cx + r * math.sin(math.radians(d)), cy - r * math.cos(math.radians(d)))
+    tail, head = pt(R, -112), pt(R, 0)
+    s.defs.append(f'<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="230"><stop offset=".45" stop-color="#7FA6C9" stop-opacity=".10"/><stop offset="1" stop-color="#7FA6C9" stop-opacity="0"/></radialGradient>'
+                  f'<linearGradient id="face" x2="0" y2="1"><stop stop-color="#18212A"/><stop offset="1" stop-color="#0D1218"/></linearGradient>'
+                  f'<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>'
+                  f'<linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="{tail[0]:.1f}" y1="{tail[1]:.1f}" x2="{head[0]:.1f}" y2="{head[1]:.1f}"><stop stop-color="{AMBER}" stop-opacity="0"/><stop offset="1" stop-color="{AMBER}"/></linearGradient>')
+    s.add(f'<circle cx="{cx}" cy="{cy}" r="230" fill="url(#halo)"/>'
+          f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#fff" stroke-opacity=".1"/>'
+          f'<circle cx="{cx}" cy="{cy}" r="{T}" fill="url(#face)" stroke="url(#rim)"/>')
+    minor = major = ""
+    for i in range(72):
+        d = i * 5
+        if d % 90 == 0: continue
+        big = d % 30 == 0; a, b = pt(T - 7, d), pt(T - (16 if big else 12), d)
+        seg = f"M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}"
+        if big: major += seg
+        else: minor += seg
+    s.add(f'<path d="{minor}" stroke="#fff" stroke-opacity=".2"/><path d="{major}" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>')
+    s.add(f'<circle cx="{cx}" cy="{cy}" r="{C}" fill="{BG}" stroke="#fff" stroke-opacity=".08"/>')
+    for m, (_, glyph, _, tools) in enumerate(MODES):
+        x, y = pt(N, m * 90)
+        lit(s, f"nf{m}", {m}, AMBER, "#1A232C", "fill"); lit(s, f"ni{m}", {m}, "#14100A", SOFT)
+        s.add(f'<circle class="nf{m}" cx="{x:.1f}" cy="{y:.1f}" r="19" stroke="#fff" stroke-opacity=".12"/><g class="ni{m}">' + s.icon(x, y, "~" + glyph, 18) + "</g>")
+        for i, (_, logo) in enumerate(tools):
+            swap(s, f"g{m}{i}", m, i)
+            s.add(f'<g class="g{m}{i}" color="{TEXT}">' + s.icon(cx + (-21, 21)[i % 2], cy + (-21, 21)[i // 2], logo, 25) + "</g>")
+    step_move(s, "orbit", lambda i: f"rotate({i * 90}deg)", f"transform-origin:{cx}px {cy}px;")
+    arc = f"M{tail[0]:.1f} {tail[1]:.1f}A{R} {R} 0 0 1 {head[0]:.1f} {head[1]:.1f}"
+    s.add(f'<g class="orbit"><path d="{arc}" fill="none" stroke="url(#trail)" stroke-width="9" stroke-opacity=".16"/>'
+          f'<path d="{arc}" fill="none" stroke="url(#trail)" stroke-width="2.5"/>'
+          f'<path transform="translate({cx} {cy - R}) rotate(90) scale(1.04)" d="{PLANE}" fill="{TEXT}" stroke="{BG}" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"/></g>')
+
+
 def hero(mobile=False):
-    w, h = (400, 560) if mobile else (840, 400)
-    s = Svg(w, h, NAME, f"{ROLE}. " + ". ".join(m[1] for m in MODES) + ".")
-    sh = 40 if mobile else 50
-    # navigation display: the map turns under a fixed aircraft
-    cx, cy, r, half = (200, 528, 212, 180) if mobile else (656, 366, 236, 172)
-    top = cy - r - 44
-    s.add(f'<defs><clipPath id="nd"><rect x="{cx - half}" y="{top}" width="{half * 2}" height="{h - top - 1}"/></clipPath>'
-          f'<linearGradient id="lg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
-          f'<mask id="mk"><rect x="{cx - half}" y="{top}" width="{half * 2}" height="{h - top}" fill="url(#lg)"/></mask></defs>')
-    turn = [-m[3] for m in MODES] + [-(MODES[0][3] + 360)]
-    kf = f"0%{{transform:rotate({turn[0]}deg)}}"
-    for m in range(4):
-        e = (m + 1) * STEP
-        kf += f"{e - 6:g}%{{transform:rotate({turn[m]}deg);animation-timing-function:cubic-bezier(.6,0,.3,1)}}{e:g}%{{transform:rotate({turn[m + 1]}deg)}}"
-    s.css.append(f"@keyframes turn{{{kf}}}.map{{transform-origin:{cx}px {cy}px;transform:rotate({turn[0]}deg);animation:turn {LOOP}s linear infinite}}"
-                 f"@keyframes flow{{to{{stroke-dashoffset:-36}}}}.flow{{animation:flow 1.6s linear infinite}}")
-    g = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{DIM}" stroke-width="1.3"/>',
-         f'<circle cx="{cx}" cy="{cy}" r="{r / 2:.0f}" fill="none" stroke="{LINE}" stroke-width="1.3" stroke-dasharray="3 7"/>']
-    ticks5, ticks10 = "", ""
-    for d in range(0, 360, 5):
-        a = math.radians(d); ln = 11 if d % 10 == 0 else 6
-        seg = f"M{cx + r * math.sin(a):.1f} {cy - r * math.cos(a):.1f}L{cx + (r - ln) * math.sin(a):.1f} {cy - (r - ln) * math.cos(a):.1f}"
-        if d % 10 == 0: ticks10 += seg
-        else: ticks5 += seg
-        if d % 30 == 0:
-            g.append(f'<g transform="rotate({d} {cx} {cy})">' + s.text(cx, cy - r + 27, str(d // 10), 13, "m", TEXT, "middle") + "</g>")
-    g.append(f'<path d="{ticks10}{ticks5}" stroke="{TEXT}" stroke-width="1.2"/>')
-    pts = []
-    for m, (label, _, _, course, fixes) in enumerate(MODES):
-        rr = r * .70
-        a = math.radians(course); px, py = cx + rr * math.sin(a), cy - rr * math.cos(a); pts.append((px, py))
-        for off, dist, name in fixes:
-            q = f"translate({cx} {cy - r * dist * .93:.1f})"
-            g.append(f'<g transform="rotate({course + off} {cx} {cy})"><g transform="{q}"><path d="M0 -4.5L4 3H-4Z" fill="none" stroke="{CYAN}" stroke-width="1.2"/></g>'
-                     + s.text(cx + (8 if off > 0 else -8), cy - r * dist * .93 + 4, name, 10, "m", CYAN, "start" if off > 0 else "end") + "</g>")
-    ring = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
-    g.append(f'<path d="{ring}" fill="none" stroke="{TEXT}" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="7 6"/>')
-    for m, (label, _, _, course, _) in enumerate(MODES):
-        x, y = pts[m]
-        up = f'<g transform="rotate({course} {cx} {cy}) translate({cx} {cy - r * .70:.1f})">'
-        lab = f'<g transform="rotate({course} {cx} {cy})">'
-        ty = cy - r * .70 + 4.5
-        g.append(f'<g class="p{m}"><path class="flow" d="M{cx} {cy}L{x:.1f} {y:.1f}" stroke="{MAGENTA}" stroke-width="2.4" stroke-dasharray="26 10" fill="none"/></g>')
-        g.append(up + f'<path d="{star(9)}" fill="{BG}" stroke="{TEXT}" stroke-width="1.4"/></g>' + lab + s.text(cx + 14, ty, label, 12, "mb", TEXT) + "</g>")
-        g.append(f'<g class="p{m}">' + up + f'<path d="{star(9)}" fill="{MAGENTA}" stroke="{MAGENTA}" stroke-width="1.4"/></g>' + lab + s.text(cx + 14, ty, label, 12, "mb", MAGENTA) + "</g></g>")
-    s.add(f'<g clip-path="url(#nd)"><g mask="url(#mk)"><g class="map">{"".join(g)}</g></g></g>')
-    # fixed aircraft, lubber line, heading box
-    s.add(f'<path d="M{cx} {cy - 17}L{cx + 11} {cy + 13}H{cx - 11}Z" fill="{BG}" stroke="{TEXT}" stroke-width="1.8" stroke-linejoin="round"/>')
-    s.add(f'<path d="M{cx - 7} {cy - r - 12}H{cx + 7}L{cx} {cy - r - 1}Z" fill="{TEXT}"/>')
-    by = cy - r - 38
-    s.add(f'<rect x="{cx - 27}" y="{by}" width="54" height="23" fill="{BG}" stroke="{TEXT}" stroke-width="1.3"/>')
-    mode_strip(s, 0, 0, w, sh, 10.5 if mobile else 14)
-    for m in range(4):
-        s.add(s.text(cx, by + 16.5, f"{MODES[m][3]:03d}", 14, "mb", GREEN, "middle", f'class="p{m}"'))
-    # words
-    x = 24 if mobile else 40
-    ny, ns = (94, 34) if mobile else (154, 44)
-    s.add(s.text(x, ny, NAME, ns, "b", TEXT), s.text(x, ny + (26 if mobile else 31), ROLE, 13.5 if mobile else 16, "r", DIM))
-    hs, hy, mw = (18, ny + 66, 350) if mobile else (23, 246, 372)
-    for m, (_, head, tools, _, _) in enumerate(MODES):
+    w, h = (400, 596) if mobile else (840, 400)
+    s = Svg(w, h, NAME, f"{ROLE}. " + ". ".join(m[2] for m in MODES) + ".")
+    dial(s, *((200, 420) if mobile else (648, 226)))
+    tabs(s, 44 if mobile else 52, 9.5 if mobile else 12.5, 0 if mobile else 16)
+    x, ny, ns = (24, 98, 35) if mobile else (44, 156, 46)
+    s.add(s.text(x - .5, ny, NAME, ns, "b", TEXT), s.text(x, ny + (27 if mobile else 33), ROLE, 14 if mobile else 16.5, "r", SOFT))
+    hs, hy, mw, ts, gap = (18.5, 166, 352, 12.5, 15) if mobile else (22, 246, 380, 13.5, 18)
+    for m, (_, _, head, tools) in enumerate(MODES):
         ls = wrap(s, head, hs, mw)
-        t = "".join(s.text(x, hy + i * hs * 1.38, l, hs, "r", TEXT) for i, l in enumerate(ls))
-        t += s.text(x, hy + len(ls) * hs * 1.38 + (4 if mobile else 8), tools, 11.5 if mobile else 13.5, "m", CYAN)
-        s.add(f'<g class="p{m}">{t}</g>')
+        swap(s, f"h{m}", m); swap(s, f"k{m}", m, 2)
+        s.add(f'<g class="h{m}">' + "".join(s.text(x, hy + i * hs * 1.42, l, hs, "r", TEXT) for i, l in enumerate(ls)) + "</g>")
+        tx, ty, t = x, hy + 2 * hs * 1.42 + (4 if mobile else 10), ""
+        for i, (label, _) in enumerate(tools):
+            if i: t += f'<circle cx="{tx - gap / 2:.1f}" cy="{ty - ts * .34:.1f}" r="1.5" fill="{DIM}"/>'
+            t += s.text(tx, ty, label, ts, "r", AMBER); tx += s.width(label, ts) + gap
+        s.add(f'<g class="k{m}">{t}</g>')
     s.save("hero-mobile.svg" if mobile else "hero.svg")
-
-
-# ------------------------------------------------------------------ route
-def route(mobile=False):
-    n = len(ROUTE)
-    if mobile:
-        w, h = 400, 446; P = [(44, 46 + i * 88) for i in range(n)]
-    else:
-        w, h = 840, 276; P = [(44 + i * 156, y) for i, y in enumerate((168, 146, 118, 86, 52))]
-    s = Svg(w, h, "Route so far", "; ".join(f"{d}: {a.title()}, {t}" for d, a, t in ROUTE))
-    L = [math.dist(P[i], P[i + 1]) for i in range(n - 1)]; tot = sum(L)
-    d = "M" + "L".join(f"{x} {y}" for x, y in P)
-    # one leg per mode; the aircraft holds at the last stop, then starts again
-    fly, dash, acc = "", "", 0
-    for i in range(n):
-        x, y = P[i]
-        t = min(i * STEP, 100 - 6)
-        ang = [math.degrees(math.atan2(P[j + 1][0] - P[j][0], P[j][1] - P[j + 1][1])) for j in (min(i, n - 2),)][0]
-        ease = ";animation-timing-function:cubic-bezier(.45,0,.3,1)"
-        off = tot - acc
-        fly += f"{t:g}%{{transform:translate({x}px,{y}px) rotate({ang:.0f}deg);opacity:1{ease}}}"
-        dash += f"{t:g}%{{stroke-dashoffset:{off:.1f};opacity:1{ease}}}"
-        if i < n - 1: acc += L[i]
-    x, y = P[-1]
-    fly += f"98%{{transform:translate({x}px,{y}px) rotate({ang:.0f}deg);opacity:1}}100%{{transform:translate({x}px,{y}px) rotate({ang:.0f}deg);opacity:0}}"
-    dash += "98%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}"
-    s.css.append(f"@keyframes fly{{{fly}}}@keyframes dash{{{dash}}}"
-                 f".fly{{transform:translate({x}px,{y}px) rotate({ang:.0f}deg);animation:fly {LOOP}s linear infinite}}"
-                 f".dash{{stroke-dasharray:{tot:.1f};animation:dash {LOOP}s linear infinite}}")
-    s.add(f'<path d="{d}" fill="none" stroke="{TEXT}" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="7 6"/>')
-    s.add(f'<path class="dash" d="{d}" fill="none" stroke="{MAGENTA}" stroke-width="3" stroke-linecap="round"/>')
-    for i, (date, name, what) in enumerate(ROUTE):
-        x, y = P[i]
-        t = min(i * STEP, 94)
-        a, b = f"fill:{BG};stroke:{TEXT}", f"fill:{MAGENTA};stroke:{MAGENTA}"
-        if i == 0: k = f"0%,98%{{{b}}}100%{{{b}}}"
-        else: k = f"0%,{t - 1.5:g}%{{{a}}}{t:g}%,98%{{{b}}}100%{{{a}}}"
-        s.css.append(f"@keyframes w{i}{{{k}}}.w{i}{{{b};animation:w{i} {LOOP}s linear infinite}}")
-        s.add(f'<path class="w{i}" transform="translate({x} {y})" d="{star(10)}" stroke-width="1.5"/>')
-        if mobile: tx, ty, mw = x + 32, y - 6, 300
-        else: tx, ty, mw = x - 8, y + 36, 146
-        s.add(s.text(tx, ty, date, 11.5, "m", CYAN), s.text(tx, ty + 19, name, 14, "mb", TEXT))
-        for j, l in enumerate(wrap(s, what, 12, mw)):
-            s.add(s.text(tx, ty + 38 + j * 16.5, l, 12, "r", DIM))
-    s.add(f'<g class="fly"><path d="M0 -13L8.5 9L0 5L-8.5 9Z" fill="{TEXT}" stroke="{BG}" stroke-width="2.5" paint-order="stroke"/></g>')
-    s.save("route-mobile.svg" if mobile else "route.svg")
 
 
 # ------------------------------------------------------------------ skills
 def skills(mobile=False):
     w = 400 if mobile else 840
-    s = Svg(w, 0, "Skills", "; ".join(f"{g.capitalize()}: {', '.join(c[0] for c in cs)}" for g, cs in SKILLS))
-    sh, pad = (40, 20) if mobile else (50, 28)
-    left = pad if mobile else 190
-    ch, fs, ic, gap = 32, 12.5, 15, 8
-    y = sh + 22
-    seen = {}
-    for gi, (group, chips) in enumerate(SKILLS):
-        if gi: s.add(f'<path d="M{pad} {y - 11}H{w - pad}" stroke="{LINE}" stroke-opacity=".7"/>'); y += 3
-        if mobile: s.add(s.text(pad, y + 12, group, 11, "m", DIM)); y += 23
-        else: s.add(s.text(pad, y + ch / 2 + 4, group, 12, "m", DIM))
-        x = left
-        for label, icon, modes in chips:
-            cw = 10 + ic + 7 + s.width(label, fs) + 11
-            if x + cw > w - pad: x = left; y += ch + gap
-            key = "".join(map(str, sorted(set(modes))))
-            if key not in seen:
-                seen[key] = 1
-                lit, dim = f"color:{GREEN}", "color:#B9C4CC"
-                s.css.append(f"@keyframes c{key}{{{on_off(set(modes), lit, dim)}}}.c{key}{{{lit if 0 in modes else dim};animation:c{key} {LOOP}s linear infinite}}")
-            s.add(f'<g class="c{key}" fill="currentColor"><rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{ch}" rx="3" fill-opacity=".07" stroke="currentColor" stroke-opacity=".42"/>'
-                  + s.icon(x + 10, y + (ch - ic) / 2, icon, ic) + s.text(x + 10 + ic + 7, y + ch / 2 + 4.4, label, fs) + "</g>")
-            x += cw + gap
-        y += ch + 20
-    s.h = round(y)
-    mode_strip(s, 0, 0, w, sh, 10.5 if mobile else 14)
+    s = Svg(w, 0, "Skills", "; ".join(f"{g}: {', '.join(c[0] for c in cs)}" for g, cs in SKILLS))
+    sh, pad, cols, left, row, fs = (44, 24, 2, 24, 33, 13) if mobile else (52, 44, 4, 180, 34, 13)
+    cw = (w - left - (12 if mobile else 44)) / cols
+    tabs(s, sh, 9.5 if mobile else 12.5, 0 if mobile else 16)
+    y = sh + (24 if mobile else 20)
+    for gi, (group, items) in enumerate(SKILLS):
+        if gi: s.add(f'<rect x="{pad}" y="{y}" width="{w - 2 * pad}" height="1" fill="{HAIR}"/>'); y += 20 if mobile else 15
+        if mobile: s.add(s.text(pad, y + 9, group, 12, "b", SOFT)); y += 20
+        else: s.add(s.text(pad, y + row / 2 + 4.6, group, fs, "b", SOFT))
+        for i, (label, icon, modes) in enumerate(items):
+            x, cy = left + (i % cols) * cw, y + (i // cols) * row + row / 2
+            key = "".join(map(str, sorted(modes)))
+            lit(s, f"a{key}", set(modes), AMBER, DIM); lit(s, f"b{key}", set(modes), TEXT, DIM)
+            s.add(f'<g class="a{key}">' + s.icon(x + 9, cy, icon, 17) + f'</g><g class="b{key}">' + s.text(x + 28, cy + 4.6, label, fs, "r", "currentColor") + "</g>")
+        y += math.ceil(len(items) / cols) * row + (14 if mobile else 15)
+    s.h = round(y + (4 if mobile else 6))
     s.save("skills-mobile.svg" if mobile else "skills.svg")
+
+
+# ------------------------------------------------------------------ route
+def route(mobile=False):
+    n = len(ROUTE)
+    if mobile: w, h = 400, 470; P = [(44, 50 + i * 90) for i in range(n)]
+    else: w, h = 840, 292; P = [(50 + i * 158, y) for i, y in enumerate((178, 164, 138, 100, 52))]
+    s = Svg(w, h, "Route so far", "; ".join(f"{d}: {a}, {t}" for d, a, t in ROUTE))
+    # smooth curve through the stops (Hermite), sampled so plane and line move together exactly
+    K = 16
+    slope = lambda i: ((P[min(i + 1, n - 1)][0] - P[max(i - 1, 0)][0]) / (min(i + 1, n - 1) - max(i - 1, 0)),
+                       (P[min(i + 1, n - 1)][1] - P[max(i - 1, 0)][1]) / (min(i + 1, n - 1) - max(i - 1, 0)))
+    def at(i, t):
+        a, b, c, d = 2*t**3 - 3*t*t + 1, t**3 - 2*t*t + t, -2*t**3 + 3*t*t, t**3 - t*t
+        return tuple(a * P[i][k] + b * slope(i)[k] + c * P[i + 1][k] + d * slope(i + 1)[k] for k in (0, 1))
+    pts = [at(i, j / K) for i in range(n - 1) for j in range(K)] + [P[-1]]
+    cum = [0]
+    for a, b in zip(pts, pts[1:]): cum.append(cum[-1] + math.dist(a, b))
+    tot = cum[-1]; line = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+    legs = [(0, 22), (25, 47), (50, 72), (75, 91)]
+    fly, dash = [], []
+    def put(t, idx, op=1):
+        a, b = pts[max(idx - 1, 0)], pts[min(idx + 1, len(pts) - 1)]
+        ang = math.degrees(math.atan2(b[0] - a[0], a[1] - b[1]))
+        fly.append((t, f"transform:translate({pts[idx][0]:.1f}px,{pts[idx][1]:.1f}px) rotate({ang:.1f}deg);opacity:{op}"))
+        dash.append((t, f"stroke-dashoffset:{tot - cum[idx]:.1f};opacity:{op}"))
+    for i, (t0, t1) in enumerate(legs):
+        for j in range(K + 1):  # ease in and out of every stop
+            u = j / K; lo, hi = 0, 1
+            for _ in range(20):
+                mid = (lo + hi) / 2
+                if mid * mid * (3 - 2 * mid) < u: lo = mid
+                else: hi = mid
+            put(t0 + (t1 - t0) * lo, i * K + j)
+    put(97, len(pts) - 1); put(100, len(pts) - 1, 0)
+    s.css.append(f"@keyframes fly{{{frames(fly)}}}.fly{{{fly[-2][1]};animation:fly {LOOP}s linear infinite}}"
+                 f"@keyframes dash{{{frames(dash)}}}.dash{{stroke-dasharray:{tot:.1f};animation:dash {LOOP}s linear infinite}}")
+    s.add(f'<path d="{line}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>')
+    s.add(f'<path class="dash" d="{line}" fill="none" stroke="{AMBER}" stroke-width="2.5" stroke-linecap="round"/>')
+    for i, (date, name, what) in enumerate(ROUTE):
+        x, y = P[i]; t = 0 if i == 0 else legs[i - 1][1]
+        st = lambda on, off: [(0, on), (97, on), (100, on)] if i == 0 else [(0, off), (t - 1, off), (t, on), (97, on), (100, off)]
+        s.css.append(f"@keyframes m{i}{{{frames([(p, 'fill:' + v) for p, v in st(AMBER, BG)])}}}.m{i}{{fill:{AMBER};animation:m{i} {LOOP}s linear infinite}}"
+                     f"@keyframes r{i}{{{frames([(p, 'stroke:' + v) for p, v in st(AMBER, DIM)])}}}.r{i}{{stroke:{AMBER};animation:r{i} {LOOP}s linear infinite}}"
+                     f"@keyframes d{i}{{{frames([(p, 'color:' + v) for p, v in st(AMBER, DIM)])}}}.d{i}{{color:{AMBER};animation:d{i} {LOOP}s linear infinite}}")
+        s.add(f'<circle cx="{x}" cy="{y}" r="10" fill="{BG}"/><g class="r{i}"><circle class="m{i}" cx="{x}" cy="{y}" r="5.5" stroke-width="2"/></g>')
+        tx, ty, mw = (x + 34, y - 7, 310) if mobile else (x - 6, y + 36, 142)
+        s.add(f'<g class="d{i}">' + s.text(tx, ty, date, 12.5, "r", "currentColor") + "</g>", s.text(tx, ty + 22, name, 16, "b", TEXT))
+        for j, l in enumerate(wrap(s, what, 12.5, mw)):
+            s.add(s.text(tx, ty + 42 + j * 17.5, l, 12.5, "r", SOFT))
+    s.add(f'<g class="fly"><path d="{PLANE}" transform="scale(1.04)" fill="{TEXT}" stroke="{BG}" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"/></g>')
+    s.save("route-mobile.svg" if mobile else "route.svg")
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for f in (hero, route, skills):
+    for f in (hero, skills, route):
         f(); f(True)

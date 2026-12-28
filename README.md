@@ -5,7 +5,7 @@
 </picture>
 </p>
 
-I build products end to end: database, payments, web, mobile app, release, and the support messages after release. Most of the time I'm the only engineer on them. I trained in aircraft avionics before I moved to software, which is where the cockpit comes from.
+I build products end to end: database, payments, web, mobile app, release, and the support messages after release. Most of the time I'm the only engineer on them. I trained in aircraft avionics before I moved to software, which is where the flight dial comes from.
 
 [LinkedIn](https://www.linkedin.com/in/shubham-t-204a46244/) · [X](https://x.com/shubham_copy01) · [Zoop](https://shubham909090.github.io/Zoop/)
 
@@ -21,7 +21,7 @@ I build products end to end: database, payments, web, mobile app, release, and t
 
 ## Skills
 
-The top row picks a kind of work. The tools I use for it light up.
+As the tab changes, the tools I use for that kind of work light up.
 
 <p>
 <picture>
@@ -63,4 +63,4 @@ The top row picks a kind of work. The tools I use for it light up.
 </picture>
 </p>
 
-<sub>Drawn in code by <a href="build/make.py">build/make.py</a>. The typeface is B612, made for Airbus cockpit screens.</sub>
+<sub>Drawn in code by <a href="build/make.py">build/make.py</a>. The typeface is B612, made for Airbus cockpit screens. Line icons by Lucide, logos by Simple Icons.</sub>
