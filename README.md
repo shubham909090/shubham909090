@@ -1,7 +1,9 @@
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/hero-mobile.svg">
   <img src="assets/hero.svg" width="100%" alt="Shubham Temak, full-stack engineer in Pune, India. Web platforms, mobile apps, AI agent tools and automation.">
 </picture>
+</p>
 
 I build products end to end: database, payments, web, mobile app, release, and the support messages after release. Most of the time I'm the only engineer on them. I trained in aircraft avionics before I moved to software, which is where the cockpit comes from.
 
@@ -21,10 +23,12 @@ I build products end to end: database, payments, web, mobile app, release, and t
 
 The top row picks a kind of work. The tools I use for it light up.
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/skills-mobile.svg">
   <img src="assets/skills.svg" width="100%" alt="Skills grouped by languages, frontend, mobile, backend, AI, automation, payments and auth, and shipping. Full text list below.">
 </picture>
+</p>
 
 <details>
 <summary>Same list as text</summary>
@@ -52,9 +56,11 @@ The top row picks a kind of work. The tools I use for it light up.
 
 ## Route so far
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/route-mobile.svg">
   <img src="assets/route.svg" width="100%" alt="2018 avionics, 2022 freelance, 2024 Fotovilla, February 2025 Kumpanio, December 2025 Entry USA.">
 </picture>
+</p>
 
 <sub>Drawn in code by <a href="build/make.py">build/make.py</a>. The typeface is B612, made for Airbus cockpit screens.</sub>
