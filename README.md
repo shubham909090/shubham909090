@@ -7,14 +7,14 @@
 
 I build products end to end: database, payments, web, mobile app, release, and the support messages after release. Most of the time I'm the only engineer on them. I trained in aircraft avionics before I moved to software, which is where the flight dial comes from.
 
-[LinkedIn](https://www.linkedin.com/in/shubham-t-204a46244/) · [X](https://x.com/shubham_copy01) · [Zoop](https://shubham909090.github.io/Zoop/)
+[LinkedIn](https://www.linkedin.com/in/shubham-t-204a46244/) · [X](https://x.com/shubham_copy01) · [Zoop](https://getzoop.vercel.app/) · [Open-POS](https://getopenpos.vercel.app/)
 
 ## Things I've made
 
 | | What it does | Made with |
 |:--|:--|:--|
-| **[Zoop](https://github.com/shubham909090/Zoop)** | Lets Claude Code, Codex or any MCP client use real apps on your Mac or Windows PC, or on someone else's after they approve. Open source. | Rust, Tauri, TypeScript, WebRTC |
-| **[Open-POS](https://github.com/shubham909090/Open-POS)** | Restaurant point of sale that keeps taking orders, printing kitchen tickets and billing when the internet is down. | Electron, Fastify, SQLite, React Native |
+| **[Zoop](https://getzoop.vercel.app/)**<br>[Code](https://github.com/shubham909090/Zoop) | Gives AI models hands: Claude Code, Codex or even a small local model can use real apps on your Mac or Windows PC, or on someone else's after they approve. Open source. | Rust, Tauri, TypeScript, WebRTC |
+| **[Open-POS](https://getopenpos.vercel.app/)**<br>[Code](https://github.com/shubham909090/Open-POS) | Restaurant point of sale that keeps taking orders, printing kitchen tickets and billing when the internet is down. | Electron, Fastify, SQLite, React Native |
 | **[Typo Hotkey](https://github.com/shubham909090/typo-hotkey)** | One Mac shortcut that fixes spelling in the field you're typing in, and changes nothing else. Open source. | TypeScript, macOS spell checker |
 | **[Kumpanio](https://www.kumpanio.com)** | Companion-booking marketplace with 8,200+ users: mobile app, three dashboards, KYC, payments, payouts and live calls. | React Native, Next.js, Express, PostgreSQL |
 | **EntryOpen** | Moved a US company's leasing off Excel and paper: e-signed agreements, recurring billing, 16 scheduled jobs and 40+ tools for AI assistants. | Next.js, Convex, Stripe, MCP |
